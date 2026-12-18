@@ -1,0 +1,266 @@
+{
+  "entities": {
+    "AdminDoc": {
+      "title": "AdminDoc",
+      "description": "Authorized shop administrator registry document.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Verified administrator email address" },
+        "displayName": { "type": "string", "description": "Administrator display name" },
+        "role": { "type": "string", "enum": ["OWNER", "MANAGER"], "description": "Admin role" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "New smartphone, certified second-hand smartphone, or mobile accessory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "productType": { "type": "string", "enum": ["NEW_PHONE", "USED_PHONE", "ACCESSORY"] },
+        "category": { "type": "string" },
+        "ram": { "type": "string" },
+        "storage": { "type": "string" },
+        "colour": { "type": "string" },
+        "battery": { "type": "string" },
+        "display": { "type": "string" },
+        "processor": { "type": "string" },
+        "condition": { "type": "string" },
+        "batteryHealth": { "type": "string" },
+        "warrantyInfo": { "type": "string" },
+        "purchasePrice": { "type": "integer" },
+        "originalPrice": { "type": "integer" },
+        "sellingPrice": { "type": "integer" },
+        "discountPercent": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "description": { "type": "string" },
+        "images": { "type": "array" },
+        "mainImageIndex": { "type": "integer" },
+        "featured": { "type": "boolean" },
+        "bestSeller": { "type": "boolean" },
+        "newArrival": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "brand", "productType", "category", "originalPrice", "sellingPrice", "discountPercent", "stock", "active", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional offer banner shown on customer home screen.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "discountCode": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "imageUrl": { "type": "string" },
+        "bannerType": { "type": "string", "enum": ["OFFER", "NEW_ARRIVAL", "EXCHANGE", "ACCESSORY"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "bannerType", "active", "createdAt", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount coupon code for checkout.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "minOrderAmount": { "type": "integer" },
+        "maxDiscount": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountPercent", "minOrderAmount", "maxDiscount", "active", "createdAt", "updatedAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Global store branding, WhatsApp contact, delivery, and policy settings.",
+      "type": "object",
+      "properties": {
+        "shopName": { "type": "string" },
+        "tagline": { "type": "string" },
+        "shopAddress": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "deliveryCharge": { "type": "integer" },
+        "freeDeliveryAbove": { "type": "integer" },
+        "upiId": { "type": "string" },
+        "upiPayeeName": { "type": "string" },
+        "codEnabled": { "type": "boolean" },
+        "onlinePayEnabled": { "type": "boolean" },
+        "termsText": { "type": "string" },
+        "privacyText": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["shopName", "whatsappNumber", "deliveryCharge", "freeDeliveryAbove", "codEnabled", "onlinePayEnabled", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile, phone, saved addresses, and wishlist.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "savedAddresses": { "type": "array" },
+        "wishlistProductIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Customer shopping cart line item.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "brand": { "type": "string" },
+        "productType": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "unitPrice": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "unitPrice", "quantity", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with line items, pricing breakdown, and status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "integer" },
+        "discountAmount": { "type": "integer" },
+        "couponCode": { "type": "string" },
+        "shippingCharge": { "type": "integer" },
+        "totalAmount": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["UPI", "ONLINE", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDING", "PAID", "VERIFIED", "FAILED", "REFUNDED"] },
+        "paymentRef": { "type": "string" },
+        "orderStatus": { "type": "string", "enum": ["PENDING", "CONFIRMED", "PROCESSING", "SHIPPED", "DELIVERED", "CANCELLED"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "customerPhone", "deliveryAddress", "items", "subtotal", "totalAmount", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Payment ledger entry linked to an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string" },
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "method": { "type": "string", "enum": ["UPI", "ONLINE", "COD"] },
+        "status": { "type": "string", "enum": ["PENDING", "PAID", "VERIFIED", "FAILED", "REFUNDED"] },
+        "transactionRef": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "customerName", "amount", "method", "status", "createdAt", "updatedAt"]
+    },
+    "UsedPhoneRequest": {
+      "title": "UsedPhoneRequest",
+      "description": "Customer sell-your-old-phone trade-in submission.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "mobileNumber": { "type": "string" },
+        "brand": { "type": "string" },
+        "model": { "type": "string" },
+        "ram": { "type": "string" },
+        "storage": { "type": "string" },
+        "colour": { "type": "string" },
+        "phoneCondition": { "type": "string" },
+        "screenCondition": { "type": "string" },
+        "batteryCondition": { "type": "string" },
+        "expectedPrice": { "type": "integer" },
+        "offerPrice": { "type": "integer" },
+        "images": { "type": "array" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "adminNotes": { "type": "string" },
+        "customerNotified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "mobileNumber", "brand", "model", "phoneCondition", "expectedPrice", "offerPrice", "status", "customerNotified", "createdAt", "updatedAt"]
+    },
+    "PrivateImeiVerification": {
+      "title": "PrivateImeiVerification",
+      "description": "Strictly admin-readable private IMEI document for trade-in verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "imeiNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "imeiNumber", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminDoc" },
+      "description": "Authorized admin registry."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "All store products (new phones, used phones, accessories)."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Promotional banners and offers."
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Checkout discount coupons."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Store settings document (/settings/store)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Customer profile and saved addresses/wishlist."
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer shopping cart items."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer purchase orders."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Payment verification ledger."
+    },
+    "/used_phone_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/UsedPhoneRequest" },
+      "description": "Customer sell-phone trade-in requests."
+    },
+    "/used_phone_requests/{requestId}/private_verification/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateImeiVerification" },
+      "description": "Private admin-only IMEI verification record."
+    }
+  }
+}

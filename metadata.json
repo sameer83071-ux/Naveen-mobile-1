@@ -1,0 +1,6 @@
+{
+  "name": "Naveen Mobiles",
+  "description": "Mobile shopping app for new and second-hand smartphones, mobile accessories, phone trade-ins, and store administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
