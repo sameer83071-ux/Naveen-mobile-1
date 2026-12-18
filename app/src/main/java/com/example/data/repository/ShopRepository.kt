@@ -46,7 +46,7 @@ class ShopRepository(
     )
 
     companion object {
-        const val BOOTSTRAP_ADMIN_EMAIL = "shaiksameer1924@gmail.com"
+        const val BOOTSTRAP_ADMIN_EMAIL = "sameer83071@gmail.com"
     }
 
     private fun requireUserId(): String =
